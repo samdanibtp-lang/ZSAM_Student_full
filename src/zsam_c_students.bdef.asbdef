@@ -1,0 +1,25 @@
+projection;
+strict ( 2 );
+use draft;
+define behavior for ZSAM_C_STUDENTS  alias Student
+{
+  use create;
+  use update;
+  use delete;
+
+  use action edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+   use association _AcadamicResult{ create;  with  draft;}
+  use action UpdateStatus;
+}
+define behavior for ZSAM_C_ACADAMIC_RESULT alias ACResult
+{
+
+  use update;
+  use delete;
+   use association _Student { with draft;}
+    }

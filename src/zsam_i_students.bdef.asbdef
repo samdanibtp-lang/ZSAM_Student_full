@@ -1,0 +1,72 @@
+managed implementation in class zbp_sam_i_students unique;
+strict ( 2 );
+
+with draft;
+
+
+define behavior for ZSAM_I_STUDENTS alias Student
+persistent table zsam_t_student
+draft table zsam_DR_student
+lock master total etag Lastchangedat
+authorization master ( instance )
+etag master Lastchangedat
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  association _AcadamicResult {create; with draft;}
+  field ( numbering : managed, readonly ) Id;
+  action (features : instance) UpdateStatus result [1] $self;
+  validation validateAge on save { field Age; create;}
+   mapping for zsam_t_student
+    {
+      Id             = id;
+      Firstname      = firstname;
+      Lastname       = lastname;
+      Age            = age;
+      Course         = course;
+      Courseduration = courseduration;
+      Status         = status;
+      Gender         = gender;
+      Genderdesc     = genderdesc;
+      Dob            = dob;
+      Fee            = total_fee;
+      CurrencyCode   = currency_code;
+      Lastchangedat  = lastchangedat;
+    }
+
+}
+
+define behavior for ZSAM_I_ACADAMIC_RESULT alias ACRESULT
+persistent table zsam_t_academics
+draft table ZSAM_DR_ACADAMIC
+lock dependent by _Student
+authorization dependent by _Student
+//etag master <field_name>
+{
+update;
+delete;
+association _Student { with draft;}
+field (readonly) Id;
+//field (readonly)  Course;
+//field (readonly) Sem ;
+//field (readonly) Semresult ;
+  mapping for zsam_t_academics
+    {
+     Id                 = id;
+     Course             = course;
+     Sem                = sem;
+     Semresult          = semresult;
+     Course_Description = course_desc;
+     Sem_Description    = sem_desc;
+     SemRes_Description = semresult_desc;
+    }
+
+  }

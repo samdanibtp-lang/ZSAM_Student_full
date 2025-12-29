@@ -1,0 +1,5 @@
+CLASS zbp_sam_i_students DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zsam_i_students.
+ENDCLASS.
+
+CLASS zbp_sam_i_students IMPLEMENTATION.
+ENDCLASS.

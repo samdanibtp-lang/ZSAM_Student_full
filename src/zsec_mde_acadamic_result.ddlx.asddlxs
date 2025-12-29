@@ -1,0 +1,81 @@
+@Metadata.layer: #PARTNER
+@UI.headerInfo:{
+typeName: 'AcadamicResult',
+typeNamePlural: 'AcadamicResults',
+title:{
+type: #STANDARD,
+label: 'Result',
+value: 'Id'
+}
+}
+@Search.searchable: true
+annotate entity ZSAM_C_ACADAMIC_RESULT with
+{
+  @UI.facet: [
+   { id:'Acadamic',
+   purpose: #STANDARD,
+   position: 10,
+   label: 'Acadamic Results',
+   type: #IDENTIFICATION_REFERENCE
+    }]
+  @UI:{ lineItem: [{ position: 10,  label: 'Student Id' } ],
+         identification: [{ position: 10, label: 'Student Id' }]
+    }
+  @Search.defaultSearchElement: true
+  Id;
+  @UI:{ lineItem: [{ position: 20,  label: 'Course' } ],
+       identification: [{ position: 20, label: 'Course' }]
+  }
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{  entity:{ name: 'ZSAM_I_COURSE_1001', element: 'Value' },
+ distinctValues: true,
+ additionalBinding: [{ localElement: 'Course_Description',
+                            element: 'Description',
+                            usage: #FILTER_AND_RESULT
+                             }]
+
+  }]
+  Course;
+  @UI:{ lineItem: [{ position: 30,  label: 'Course Description' } ],
+       identification: [{ position: 30, label: 'Course Description' }]
+  }
+  Course_Description;
+  @UI:{ lineItem: [{ position: 40,  label: 'Semester' } ],
+       identification: [{ position: 40, label: 'Semester' }]
+  }
+  @Search.defaultSearchElement: true
+
+  @Consumption.valueHelpDefinition: [{  entity:{ name: 'ZSAM_I_SEM_1001', element: 'Value' },
+   additionalBinding: [{ localElement: 'Sem_Description',
+                            element: 'SemDesc',
+                            usage: #FILTER_AND_RESULT
+                             }]
+
+  }]
+
+  Sem;
+
+  @UI:{ lineItem: [{ position: 50,  label: 'Semester Result' } ],
+       identification: [{ position: 50, label: 'Semester Result' }]
+  }
+  Sem_Description;
+  @UI:{ lineItem: [{ position: 60,  label: 'Semester' } ],
+     identification: [{ position: 60, label: 'Semester' }]
+  }
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{  entity:{ name: 'ZSAM_I_SEMRESULT_1001', element: 'Value' },
+  distinctValues: true,
+  additionalBinding: [{ localElement: 'SemRes_Description',
+                        element: 'SemResultDesc',
+                        usage: #FILTER_AND_RESULT
+                         }]
+
+  }]
+  Semresult;
+
+  @UI:{ lineItem: [{ position: 70,  label: 'Result' } ],
+       identification: [{ position: 70, label: 'Result' }]
+  }
+  SemRes_Description;
+
+}

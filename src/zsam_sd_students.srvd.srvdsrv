@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition FOR Students'
+define service ZSAM_SD_STUDENTS {
+  expose ZSAM_C_STUDENTS;
+  expose ZSAM_C_ACADAMIC_RESULT;
+}
